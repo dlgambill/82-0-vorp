@@ -17,6 +17,7 @@ NFL
 - **Touchdown Chase** - 20 random teams, 20 running backs. Reach 1,800 career touchdowns.
 - **Home Grown** - Only the touchdowns a back scored for that team count.
 - **Air Yards** - 10 quarterbacks, 470,000 career passing yards.
+- **Million Yards** - 25 quarterbacks, one million career passing yards.
 
 MLB
 - **162-0 WAR** - The baseball twin of 82-0. Draft nine hitters and five starters, then play 162 games.
