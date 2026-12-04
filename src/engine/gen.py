@@ -22,6 +22,11 @@ G=[
       step3="His career passing yards go on your total, including the ones he threw for other teams.",tip="There are only 26 quarterbacks with 40,000 yards, so do not waste a team that had one.",
       menu="25 random teams, 25 quarterbacks, one million career passing yards. The long version of Air Yards.",
       counts=[["Passing yards are regular season only,","through week 12 of the 2026 season."],NFLNOTE,FR]),
+ dict(id="ring-count",title=["Ring","Count"],sport="NFL",league="NFL",teams=NFL,accL="#9a7400",accD="#ffd24a",rounds=20,target=50,scope="career",unit="Super Bowl wins",abbr="SB",noun="player",nouns="players",eyebrow="NFL · Super Bowl wins, any position",
+      step2="Pick any player from that team who ever played in a Super Bowl, for anyone. You see names and positions, not rings.",
+      step3="Every Super Bowl he won goes on your total, no matter which team he won it with.",tip="Plenty of names on the list went 0 for 4.",
+      menu="20 random teams, 20 players, 50 Super Bowl wins. Every name played in one. The question is who won, and how often.",
+      counts=[["A win counts when he played in the game.","A player who was hurt or inactive on Super Bowl Sunday is not credited for that one, even though he got a ring."],["Who is in the pool.","About 3,500 players who appeared in at least one of the first 60 Super Bowls, through the 2025 season. Each one shows up under every team he played for."],["The first four games.","For Super Bowls I through IV, the records only list players who recorded a stat, so some linemen from those teams are missing."],FR]),
  dict(id="bucket-list",title=["Bucket","List"],sport="NBA",league="NBA",teams=NBA,accL="#d9480f",accD="#ff6b2c",rounds=12,scope="career",unit="points",abbr="PTS",noun="player",nouns="players",eyebrow="NBA players · career points",
       step3="His career points go on your total, including the ones he scored for other teams.",tip="Late-career ring chasing counts in your favor.",
       menu="12 random teams, 12 players. Pile up career points without seeing the numbers.",
@@ -61,7 +66,7 @@ for g in G:
         P=[[p[0],p[1],p[2],[x for x in p[3] if (i,x[0]) in keep]] for i,p in enumerate(P)];P=[p for p in P if p[3]]
         json.dump(P,open(d+'/data.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
     if not team:  # career games do not need per-team values
-        P=[[p[0],p[1],p[2],[t[:3] for t in p[3]]] for p in P]
+        P=[[p[0],p[1],p[2],[t[:3] for t in p[3]]]+p[4:5] for p in P]
         json.dump(P,open(d+'/data.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
     T=sorted(g['teams']);val=(lambda i,t:next(x[3] for x in P[i][3] if x[0]==t)) if team else (lambda i,t:P[i][1])
     ro={t:sorted([i for i,p in enumerate(P) if any(x[0]==t for x in p[3])],key=lambda i:-val(i,t)) for t in T}

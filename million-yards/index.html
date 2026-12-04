@@ -165,7 +165,7 @@ function drawBoard(){const t=total(),n=S.picks.length,left=ROUNDS-n,need=Math.ma
   $("board").innerHTML=h;S.fresh=false}
 function drawList(){const t=S.order[S.picks.length],q=fold($("q").value).trim(),used=new Set(S.picks);
   const all=ROSTER[t].filter(i=>!used.has(i)&&(!q||fold(P[i][0]).includes(q))),rows=all;
-  $("pool").innerHTML=rows.length?rows.map(i=>'<li><button class="pick" data-i="'+i+'" aria-expanded="'+(S.ask===i)+'"><span class="name">'+esc(P[i][0])+'</span><span class="yrs">'+years(i,t)+"</span></button>"+
+  $("pool").innerHTML=rows.length?rows.map(i=>'<li><button class="pick" data-i="'+i+'" aria-expanded="'+(S.ask===i)+'"><span class="name">'+esc(P[i][0])+'</span><span class="yrs">'+(P[i][4]?esc(P[i][4])+" · ":"")+years(i,t)+"</span></button>"+
     (S.ask===i?'<div class="lock"><button class="btn primary" data-lock="'+i+'">Lock in '+esc(P[i][0])+"</button><span>No take-backs.</span></div>":"")+"</li>").join(""):'<li><p class="note" style="padding:14px 4px">No '+CFG.noun+" matches that search for this team.</p></li>";
   $("count").textContent=fmt(all.length)+(q?" matching ":" ")+(all.length===1?CFG.noun:CFG.nouns)+", A to Z by last name"+(all.length>60&&!q?". Search to jump to a name":"")}
 function drawStage(){const st=$("stage");
@@ -193,7 +193,7 @@ $("i-eye").textContent=CFG.eyebrow;
 $("i-big").textContent=CFG.big||fmt(TARGET);$("i-big").style.setProperty("--k",bigK(CFG.big||fmt(TARGET)));
 $("i-pitch").textContent=CFG.pitch||ROUNDS+" teams. "+ROUNDS+" "+CFG.nouns+". "+fmt(TARGET)+" "+CFG.unit+".";
 $("i-steps").innerHTML=["You get a random "+CFG.league+" team.",CFG.step2||"Pick any "+CFG.noun+" who ever played for them. You see names, not numbers.",CFG.step3].map((s,i)=>"<li><b>"+(i+1)+"</b><span>"+esc(s)+"</span></li>").join("");
-$("i-note").textContent="Every round is a fresh random draw, so the same team can come up twice. "+(CFG.respins?"You get one respin if you do not like a team":"No rerolls")+", and each "+CFG.noun+" can only be used once. You need to average "+fmt(Math.ceil(TARGET/ROUNDS))+" a pick."+(CFG.tip?" "+CFG.tip:"");
+$("i-note").textContent="Every round is a fresh random draw, so the same team can come up twice. "+(CFG.respins?"You get one respin if you do not like a team":"No rerolls")+", and each "+CFG.noun+" can only be used once. You need to average "+(TARGET/ROUNDS<20&&TARGET%ROUNDS?(TARGET/ROUNDS).toFixed(1):fmt(Math.ceil(TARGET/ROUNDS)))+" a pick."+(CFG.tip?" "+CFG.tip:"");
 $("counts").innerHTML=CFG.counts.map(p=>"<p><strong>"+esc(p[0])+"</strong> "+esc(p[1])+"</p>").join("");
 
 /* ---- events ---- */
